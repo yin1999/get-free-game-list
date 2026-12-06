@@ -9,6 +9,7 @@ on:
       - go.sum
       - Dockerfile
       - "**/*.go"
+  workflow_dispatch: {}
 
 permissions:
   contents: read
@@ -57,5 +58,5 @@ jobs:
         run: |
           gcloud run services update ${{ vars.SERVICE_NAME }} \
             --platform=managed \
-            --image=${{ vars.DOCKER_USERNAME }}/${{ github.event.repository.name }}:${{ github.sha }} \
+            --image="${{ vars.REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/dockerhub-readonly/${{ vars.DOCKER_USERNAME }}/${{ github.event.repository.name }}:${{ github.sha }}" \
             --region=${{ vars.REGION }}
